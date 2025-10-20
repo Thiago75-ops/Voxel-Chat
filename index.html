@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VoxelChat</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f1724;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    .hidden { display: none; }
+
+    .card {
+      background: #111a2c;
+      padding: 30px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #6ee7b7;
+      color: #042;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover { background: #4ad0a2; }
+
+    .link {
+      color: #6ee7b7;
+      cursor: pointer;
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 5px;
+      background: #1b2742;
+      color: #fff;
+    }
+
+    .logout { background: #ff6b6b; }
+
+    .avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+    }
+
+    .chat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .friends, .messages {
+      width: 90%;
+      max-width: 600px;
+      margin-top: 20px;
+      background: #111a2c;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .friend, .msg {
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 5px;
+      background: #1b2742;
+    }
+
+    .msg.me { background: #065b50; }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .composer input { flex: 1; }
+
+    .topBar {
+      display: flex;
+      justify-content: space-between;
+      width: 90%;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+  <!-- TELA INICIAL -->
+  <div id="homeScreen" class="card">
+    <h1>🟩 VoxelChat</h1>
+    <button id="btnToLogin">Entrar</button>
+    <button id="btnToRegister">Criar Conta</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div id="loginCard" class="card hidden">
+    <h2>Entrar</h2>
+    <input id="loginUser" placeholder="Usuário" />
+    <input id="loginPass" placeholder="Senha" type="password" />
+    <button id="btnLogin">Entrar</button>
+    <span class="link" id="goToRegister">Criar nova conta</span>
+  </div>
+
+  <!-- REGISTRO -->
+  <div id="registerCard" class="card hidden">
+    <h2>Criar Conta</h2>
+    <input id="regUser" placeholder="Usuário (ex: elias123)" />
+    <input id="regDisplay" placeholder="Nome de exibição" />
+    <input id="regPass" placeholder="Senha" type="password" />
+    <button id="btnRegister">Criar Conta</button>
+    <span class="link" id="goToLogin">Já tem conta? Entrar</span>
+  </div>
+
+  <!-- CHAT -->
+  <div id="chatApp" class="hidden">
+    <div class="chat">
+      <h2>VoxelChat</h2>
+      <div class="topBar">
+        <button id="profileBtn">⚙️ Perfil</button>
+        <button id="logoutBtn" class="logout">Sair</button>
+      </div>
+      <div class="friends">
+        <input id="addFriendInput" placeholder="Adicionar amigo (username)" />
+        <button id="addFriendBtn">Adicionar</button>
+        <div id="friendsList"></div>
+      </div>
+      <div class="messages">
+        <h3 id="chatWith">Selecione um amigo</h3>
+        <div id="chatMessages"></div>
+        <div class="composer">
+          <input id="msgInput" placeholder="Mensagem..." />
+          <button id="sendMsg">Enviar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERFIL -->
+  <div id="profileScreen" class="card hidden">
+    <h2>Perfil</h2>
+    <img id="avatarPreview" src="" class="avatar">
+    <input type="file" id="avatarUpload" accept="image/*">
+    <p><b>Nome de usuário:</b> <span id="usernameDisplay"></span></p>
+    <button id="changeUsernameBtn">Mudar nome de usuário</button>
+    <p id="usernameCooldown"></p>
+    <p><b>Nome de exibição:</b> <span id="displayNameDisplay"></span></p>
+    <button id="changeDisplayBtn">Mudar nome de exibição</button>
+    <p id="displayCooldown"></p>
+    <button id="backToChat">Voltar ao chat</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
